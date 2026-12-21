@@ -17,7 +17,7 @@ jobs:
         with:
           gradle-version: 8.7
       - run: gradle assembleDebug --no-daemon
-      - run: cp app/build/outputs/apk/debug/app-debug.apk praymate.apk
+      - run: cp "$(find . -name '*-debug.apk' | head -n 1)" praymate.apk
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v0.1
